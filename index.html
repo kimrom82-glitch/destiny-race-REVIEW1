@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>두근두근 운명의 레이스</title>
+  <!-- 귀여운 글씨체(Jua). 인터넷이 안 되면 기본 한글 글꼴로 대신 보여요 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1><span class="bounce" aria-hidden="true">🏁</span> 두근두근 운명의 레이스 <span class="bounce b2" aria-hidden="true">🍭</span></h1>
+      <div class="statusbar">
+        <span id="statusChip" class="chip chip-wait" role="status" aria-live="polite">
+          <span id="statusIcon" aria-hidden="true">⏳</span>
+          <span id="statusText">대기 중</span>
+        </span>
+        <span id="lapText" class="stat">0 / 10바퀴</span>
+        <span id="timerText" class="stat">00:00</span>
+        <button id="muteBtn" class="stat mute" type="button" aria-pressed="false" aria-label="소리 끄기" title="소리 끄기/켜기">🔊</button>
+      </div>
+    </header>
+
+    <section class="card setup" aria-label="참가자 입력">
+      <label for="names">참가자 이름</label>
+      <p class="hint">한 줄에 한 명씩, 또는 쉼표(,)로 구분해서 한 번에 붙여 넣어도 돼요. (최대 20명)</p>
+      <textarea id="names" rows="6" spellcheck="false" placeholder="여기에 이름을 붙여 넣으세요"></textarea>
+      <div class="setup-row">
+        <span id="countInfo" class="count"></span>
+        <span id="msg" class="msg" role="alert"></span>
+      </div>
+      <button id="startBtn" class="btn btn-start" type="button" disabled>출발!</button>
+    </section>
+
+    <section id="roster" class="card roster" aria-label="선수 소개" hidden>
+      <div class="roster-head">
+        <h2><span aria-hidden="true">🎤 </span>오늘의 선수들!</h2>
+        <span id="rosterCount" class="roster-count" aria-live="polite"></span>
+      </div>
+      <ul id="rosterList" class="roster-list"></ul>
+    </section>
+
+    <section id="board" class="card board" aria-label="레이스 트랙">
+      <div id="cam" class="cam" aria-live="polite"></div>
+      <div id="oval" class="oval">
+        <div class="band"></div>
+        <div id="laneLines"></div>
+        <div class="infield"></div>
+        <div id="infoText" class="infotext"></div>
+        <div id="slots"></div>
+        <div id="startMark" class="mark startmark"></div>
+        <div id="finishMark" class="mark finishmark"></div>
+        <div id="runners"></div>
+        <div id="slowTag" class="slowtag" hidden>🎬 슬로모션</div>
+        <div id="banner" class="banner" hidden></div>
+      </div>
+    </section>
+
+    <section id="results" class="card results" aria-label="최종 순위" hidden>
+      <h2><span aria-hidden="true">🏆 </span>최종 순위</h2>
+      <ol id="rankList" class="rank-list"></ol>
+      <div class="actions">
+        <button id="copyBtn" class="btn btn-sub" type="button">순위표 복사</button>
+        <span id="copyMsg" class="copy-msg" role="status" aria-live="polite"></span>
+      </div>
+      <button id="againBtn" class="btn btn-again" type="button">같은 이름으로 다시 하기</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
